@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cooky · Visor 3D</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#18151d;color:#f6ebf2}
+    *{box-sizing:border-box}
+    body{margin:0;padding:clamp(16px,4vw,56px)}
+    main{max-width:1160px;margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+    h1{margin:0;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;letter-spacing:-.055em}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 198px;gap:16px}
+    .viewer,.references{border:1px solid #544455;border-radius:16px;overflow:hidden}
+    #escena{position:relative;height:clamp(390px,65dvh,740px);background:radial-gradient(ellipse at 50% 38%,#66526b,#2c2332 76%)}
+    canvas{display:block;touch-action:none;cursor:grab}
+    canvas:active{cursor:grabbing}
+    .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#231d29;padding:12px}
+    button,.download{font:inherit;color:inherit;text-decoration:none;font-size:.875rem;display:inline-block;border:1px solid #665365;border-radius:8px;background:#352b3a;padding:8px 11px;cursor:pointer}
+    button:hover,.download:hover{background:#514057}
+    .download{color:#211622;background:#e9b7d6;border-color:#e9b7d6;font-weight:650}
+    .download:hover{background:#f4cee5}
+    :focus-visible{outline:2px solid #f4cee5;outline-offset:3px}
+    .help{margin:0 0 0 auto;color:#d5c3d5;font-size:.8rem}
+    .references{align-self:start;padding:14px;background:#231d29}
+    h2{font-size:.94rem;margin:0 0 12px}
+    figure{margin:0 0 13px}
+    figure:last-child{margin:0}
+    figure img{display:block;width:100%;border-radius:8px}
+    figcaption{margin-top:4px;font-size:.8rem;color:#d5c3d5}
+    #error{padding:20px;color:#ffe3f3}
+    @media(max-width:690px){
+      .layout{grid-template-columns:1fr}
+      .references{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      h2{grid-column:1/-1;margin:0}
+      figure{margin:0}
+      .help{width:100%;margin-top:3px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cooky</h1>
+      <div>
+        <a class="download" href="juego.html">Jugar obby</a>
+        <a class="download" href="Cooky.glb" download>Descargar GLB</a>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="viewer" aria-label="Visor 3D">
+        <div id="escena"><p id="error" role="status" hidden>El visor no pudo iniciar. Comprueba que WebGL esté habilitado en el navegador.</p></div>
+        <div class="toolbar">
+          <button type="button" data-view="perspectiva">Tres cuartos</button>
+          <button type="button" data-view="frontal">Frontal</button>
+          <button type="button" data-view="lateral">Lateral</button>
+          <button type="button" data-view="costado">De costadito</button>
+          <button type="button" data-view="trasera">Trasera</button>
+          <p class="help">Arrastra para girar · Rueda o pellizca para acercar</p>
+        </div>
+      </section>
+      <aside class="references">
+        <h2>Imágenes de referencia</h2>
+        <figure><img src="Cooky-frontal.webp" alt="Cooky visto de frente"><figcaption>Frontal</figcaption></figure>
+        <figure><img src="Cooky-lateral.webp" alt="Cooky visto de perfil"><figcaption>Lateral</figcaption></figure>
+        <figure><img src="Cooky-decostadito.avif" alt="Cooky visto desde el otro costado"><figcaption>De costadito</figcaption></figure>
+        <figure><img src="Cooky-atras.avif" alt="Cooky visto por detrás"><figcaption>Trasera</figcaption></figure>
+      </aside>
+    </div>
+  </main>
+  <script>window.addEventListener('error', () => { document.querySelector('#error').hidden = false; });</script>
+  <script src="visor.js"></script>
+</body>
+</html>

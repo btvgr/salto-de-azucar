@@ -1,0 +1,174 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#a7e0ed">
+  <title>Salto de azúcar · Cooky y Tata</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#361e3d;background:#b9e7f2;color-scheme:light;--ink:#361e3d;--muted:#674d6c;--plum:#803575;--paper:#fffaf3;--line:#ead8e5}
+    *{box-sizing:border-box}
+    body{margin:0;overflow:hidden}
+    main{position:relative;height:100dvh;isolation:isolate}
+    #mundo,canvas,#vistas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    canvas{touch-action:none;cursor:grab}
+    canvas:active{cursor:grabbing}
+    [hidden]{display:none!important}
+    button,select,a{font:inherit}
+    button,select{cursor:pointer}
+    :focus-visible{outline:3px solid #653097;outline-offset:3px}
+    .home{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(20px,5vw,76px);overflow:auto;background:linear-gradient(90deg,#593d6e52,transparent 72%)}
+    .home-card{width:min(460px,100%);max-height:100%;flex:none;padding:clamp(20px,3vw,38px);background:var(--paper);border-radius:26px;box-shadow:0 5px 0 #6a3e7857,0 16px 48px #4e39622b}
+    h1,h2{margin:0;letter-spacing:-.072em;line-height:.96}
+    h1{font-size:clamp(2.8rem,5.2vw,5.05rem);max-width:9ch}
+    h1 span{color:var(--plum)}
+    h2{font-size:clamp(2rem,5vw,3.55rem)}
+    .lead{margin:14px 0 19px;color:var(--muted);line-height:1.45}
+    fieldset{padding:0;border:0;margin:0 0 14px;min-width:0}
+    legend{padding:0;margin-bottom:7px;font-size:.89rem;font-weight:800}
+    .segmented{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px;background:#f5ebf2}
+    .segmented label{position:relative;display:block;flex:1;min-width:0;text-align:center}
+    .segmented input{position:absolute;opacity:0}
+    .segmented span{display:block;padding:9px 6px;border:1px solid transparent;border-radius:9px;color:var(--muted);font-weight:750;cursor:pointer}
+    .segmented input:checked+span{color:var(--plum);border-color:#ead5e3;background:#fffdfa;box-shadow:0 2px 3px #4e396215}
+    .segmented input:focus-visible+span{outline:3px solid #653097;outline-offset:0}
+    .assignments{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .assignments label{display:grid;gap:5px;color:var(--muted);font-size:.85rem;font-weight:750}
+    select{width:100%;padding:8px 10px;border:1px solid #d8bfd3;background:#fffdfa;border-radius:9px;color:var(--ink);font-weight:750}
+    .hint{margin:8px 0 0;color:var(--muted);font-size:.83rem}
+    .keyboard-options{margin-top:9px}
+    .keyboard-options summary{width:fit-content;cursor:pointer;color:var(--plum);font-size:.85rem;font-weight:750}
+    .keyboard-options .assignments{margin-top:8px}
+    .levels{padding:11px 0;margin:3px 0 13px;border-block:1px solid var(--line);display:grid;gap:6px}
+    .levels div{display:flex;gap:9px;align-items:center;font-size:.86rem}
+    .levels small{color:var(--plum);font-weight:800}
+    .primary{min-height:44px;padding:11px 19px;border:1px solid #652662;border-radius:12px;background:var(--plum);color:white;font-weight:800;box-shadow:0 3px 0 #532348}
+    .primary:hover{background:#6a2b62}
+    .home .primary{width:100%;display:block}
+    button:disabled{cursor:wait;opacity:.68}
+    .secondary{border:0;background:transparent;padding:10px 0;color:var(--plum);font-size:.92rem;font-weight:750;text-decoration:underline}
+    .glass{background:#fffaf5ee;border:1px solid #fff;border-radius:14px;box-shadow:0 4px 0 #5c42662a,0 7px 21px #50445a18}
+    #vistas{display:grid;pointer-events:none;grid-template-columns:1fr}
+    main[data-mode="duo"] #vistas{grid-template-columns:1fr 1fr}
+    .view{position:relative;min-width:0;min-height:0}
+    main[data-mode="duo"] .view+ .view{border-left:3px solid #45274b}
+    .player-status{position:absolute;left:clamp(8px,2vw,23px);top:62px;padding:8px 11px;font-size:.85rem}
+    .player-status strong{font-size:1rem;color:var(--plum)}
+    .player-status small{display:block;color:var(--muted);font-size:.78rem}
+    .player-status output{font-weight:800}
+    .notice{position:absolute;top:141px;left:50%;transform:translateX(-50%);min-width:max-content;padding:7px 11px;font-size:.84rem;font-weight:750}
+    .control-note{position:absolute;bottom:max(11px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:7px 10px;width:max-content;max-width:calc(100% - 12px);text-align:center;font-size:.77rem;font-weight:700}
+    #barra{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:6px 7px 6px 12px;width:max-content;max-width:calc(100% - 14px);font-size:.86rem;font-weight:750}
+    #barra output{font-variant-numeric:tabular-nums}
+    #pausa{min-width:38px;min-height:35px;border:1px solid var(--line);border-radius:8px;background:#f5e7f1;color:var(--ink);font-weight:800}
+    .dialog{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#43274883}
+    .dialog section{width:min(460px,100%);padding:clamp(20px,4vw,36px);border-radius:25px;background:var(--paper);box-shadow:0 6px 0 #5b3e7855}
+    .dialog p{line-height:1.45;color:var(--muted)}
+    .dialog .secondary{margin-left:10px}
+    .touch{display:none;position:absolute;inset:auto 8px 10px;align-items:end;justify-content:space-between}
+    .pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:3px}
+    .pad [data-move="up"]{grid-column:2}
+    .pad [data-move="left"]{grid-column:1;grid-row:2}
+    .pad [data-move="down"]{grid-column:2;grid-row:2}
+    .pad [data-move="right"]{grid-column:3;grid-row:2}
+    .touch button{pointer-events:auto;touch-action:none;border:1px solid #fff;border-radius:10px;background:#fff8f2e6;color:var(--plum);font-weight:800}
+    .touch [data-jump]{padding:11px}
+    @media(pointer:coarse){main[data-state="playing"] .touch{display:flex}.control-note{display:none}}
+    @media(max-width:700px),(orientation:portrait){
+      main[data-mode="duo"] #vistas{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+      main[data-mode="duo"] .view+ .view{border-left:0;border-top:3px solid #45274b}
+      main[data-mode="duo"] .view+ .view .player-status{top:9px}
+      main[data-mode="duo"] .view+ .view .notice{top:67px}
+      .home{align-items:flex-end;padding:12px;background:linear-gradient(0deg,#593d6e56,transparent 70%)}
+      .home-card{max-height:min(100%,54dvh);overflow:auto;max-width:425px;padding:16px 20px}
+      h1{font-size:clamp(2rem,10vw,3rem);max-width:none}
+      .lead{font-size:.9rem;margin:7px 0 11px}
+      fieldset{margin-bottom:9px}
+      .levels{margin:0 0 8px;padding:6px 0;gap:3px}
+    }
+    @media(max-height:550px) and (min-width:701px) and (orientation:landscape){.home-card{overflow:auto}.home{padding:12px 24px}h1{font-size:2.7rem}.lead{margin:8px 0}.levels{margin-bottom:8px}}
+  </style>
+</head>
+<body>
+  <main data-state="menu" data-mode="solo">
+    <div id="mundo"></div>
+    <div id="vistas" hidden></div>
+    <template id="vista">
+      <section class="view">
+        <div class="player-status glass">
+          <strong data-name></strong>
+          <small data-stage></small>
+          <small>Galletas <output data-cookies></output></small>
+        </div>
+        <div class="notice glass" role="status" hidden></div>
+        <div class="control-note glass"></div>
+        <div class="touch" aria-label="Controles táctiles">
+          <div class="pad">
+            <button type="button" data-move="up" aria-label="Avanzar">↑</button>
+            <button type="button" data-move="left" aria-label="Izquierda">←</button>
+            <button type="button" data-move="down" aria-label="Retroceder">↓</button>
+            <button type="button" data-move="right" aria-label="Derecha">→</button>
+          </div>
+          <button type="button" data-jump>Saltar</button>
+        </div>
+      </section>
+    </template>
+    <div id="barra" class="glass" hidden>
+      <span id="nivel"></span>
+      <output id="tiempo" aria-label="Tiempo">0:00</output>
+      <button id="pausa" type="button" aria-label="Pausar" aria-keyshortcuts="Escape">Ⅱ</button>
+    </div>
+    <div class="home" id="menu">
+      <section class="home-card" aria-labelledby="titulo">
+        <h1 id="titulo">Salto de <span>azúcar</span></h1>
+        <p class="lead">Salta sobre islas flotantes, esquiva los batidores y lleva a Cooky y Tata hasta la meta.</p>
+        <fieldset>
+          <legend>Modo de juego</legend>
+          <div class="segmented">
+            <label><input type="radio" name="modo" value="solo" checked><span>Un jugador</span></label>
+            <label><input type="radio" name="modo" value="duo"><span>Dos jugadores</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="personaje-solo">
+          <legend>Tu personaje</legend>
+          <div class="segmented">
+            <label><input type="radio" name="personaje" value="cooky" checked><span>Cooky</span></label>
+            <label><input type="radio" name="personaje" value="tata"><span>Tata</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="personajes-duo" hidden>
+          <legend>Asignen los controles</legend>
+          <div class="assignments">
+            <label><span id="nombre-teclas-1">WASD · Espacio</span><select id="teclas-wasd"><option value="cooky">Cooky</option><option value="tata">Tata</option></select></label>
+            <label><span id="nombre-teclas-2">Flechas · Enter</span><select id="teclas-flechas"><option value="tata">Tata</option><option value="cooky">Cooky</option></select></label>
+          </div>
+          <p class="hint">Dos jugadores en este dispositivo, con pantalla dividida.</p>
+          <details class="keyboard-options">
+            <summary>Teclas alternativas</summary>
+            <div class="assignments">
+              <label>Jugador 1<select id="distribucion-1"><option value="normal">WASD + Espacio</option><option value="alternativa">ESDF + V</option></select></label>
+              <label>Jugador 2<select id="distribucion-2"><option value="normal">Flechas + Enter</option><option value="alternativa">IJKL + O</option></select></label>
+            </div>
+            <p class="hint">Prueben otra distribución si su teclado omite alguna tecla al pulsar varias a la vez.</p>
+          </details>
+        </fieldset>
+        <div class="levels" aria-label="Niveles">
+          <div><small>Nivel 1</small> <strong>Islas de glaseado</strong></div>
+          <div><small>Nivel 2</small> <strong>Fábrica de caramelo</strong></div>
+        </div>
+        <button class="primary" type="button" id="jugar" disabled>Cargando…</button>
+        <p id="error" role="status" hidden>Activa WebGL en tu navegador para jugar.</p>
+      </section>
+    </div>
+    <div class="dialog" id="dialogo" hidden>
+      <section aria-labelledby="resultado">
+        <h2 id="resultado">En pausa</h2>
+        <p id="detalle"></p>
+        <button type="button" class="primary" id="continuar">Continuar</button>
+        <button type="button" class="secondary" id="volver-menu">Volver al menú</button>
+      </section>
+    </div>
+  </main>
+  <script src="juego.js"></script>
+</body>
+</html>
